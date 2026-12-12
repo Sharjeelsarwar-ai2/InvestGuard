@@ -91,6 +91,7 @@ body {
 }
 
 /* ---- Futuristic preview layer ---- */
+html, body { overflow-x: clip; }
 body {
   background:
     radial-gradient(900px 480px at 15% -10%, rgba(227, 167, 47, 0.22), transparent 60%),

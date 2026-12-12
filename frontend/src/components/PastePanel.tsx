@@ -20,7 +20,7 @@ export function PastePanel({ initialValue, onSubmit, onValueChange }: Props) {
     <section aria-labelledby="paste-heading">
       <h1
         id="paste-heading"
-        className="font-display text-[36px] leading-[1.08] font-bold tracking-tight sm:text-[52px]"
+        className="font-display text-[30px] leading-[1.1] font-bold tracking-tight sm:text-[52px] sm:leading-[1.08]"
       >
         Is this investment real?
         <span className="headline-glow font-serif-display block text-[1.12em] text-gold">Check before money moves.</span>
@@ -40,7 +40,7 @@ export function PastePanel({ initialValue, onSubmit, onValueChange }: Props) {
           backgroundSize: '8px 8px',
         }}
       >
-        <p className="font-mono text-xs font-medium tracking-[0.14em] whitespace-nowrap text-gold uppercase">
+        <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-gold uppercase sm:text-xs sm:whitespace-nowrap">
           The verdict is the interface
         </p>
         <svg

@@ -2,7 +2,7 @@ export function TopBar({ status }: { status: string }) {
   return (
     <header className="border-b border-line bg-paper/60 shadow-[0_1px_24px_rgba(227,167,47,0.12)] backdrop-blur">
       <div className="mx-auto flex min-h-14 max-w-[1280px] flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2 sm:px-6">
-        <p className="brand-card hud-corners flex items-center gap-3 rounded-[14px] px-5 py-3 font-display text-2xl font-bold tracking-tight">
+        <p className="brand-card hud-corners flex w-full items-center gap-3 rounded-[14px] px-4 py-3 font-display text-xl font-bold tracking-tight sm:w-auto sm:px-5 sm:text-2xl">
           <svg
             viewBox="0 0 24 24"
             className="shield-pulse h-7 w-7 shrink-0"
@@ -18,7 +18,7 @@ export function TopBar({ status }: { status: string }) {
             <path d="m9 12 2 2 4-4" />
           </svg>
           <span className="text-[#ffd97a] [text-shadow:0_1px_10px_rgba(0,0,0,0.65),0_0_22px_rgba(227,167,47,0.55)]">InvestGuard</span>{' '}
-          <span className="text-lg font-semibold text-ink">
+          <span className="hidden text-lg font-semibold text-ink sm:inline">
             — Is this investment real?
           </span>
         </p>
