@@ -107,7 +107,7 @@ export function PastePanel({ initialValue, onSubmit, onValueChange }: Props) {
         type="button"
         disabled={empty}
         onClick={() => onSubmit(value)}
-        className="cta-sheen mt-4 h-[52px] w-full rounded-[10px] bg-gold text-base font-semibold text-paper transition hover:bg-[#f0b73f] disabled:cursor-not-allowed disabled:opacity-60"
+        className="cta-sheen cta-vibrant mt-4 h-[60px] w-full rounded-[12px] text-lg font-bold text-paper transition disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
       >
         Check this investment
       </button>
