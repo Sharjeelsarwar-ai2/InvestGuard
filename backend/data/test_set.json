@@ -1,0 +1,287 @@
+{
+  "version": "1.0",
+  "created": "2026-12-12",
+  "count": 25,
+  "cases": [
+    {
+      "id": "scam-01",
+      "type": "scam",
+      "input": "The private adviser says: “Guaranteed 3% daily returns with zero risk.” Send your first deposit today to activate the account.",
+      "expected_verdict": "DO_NOT_INVEST",
+      "expected_flags": [
+        "R1"
+      ],
+      "notes": "RECONSTRUCTION — synthetic example, never an actual investor message. Synthetic reconstruction of guaranteed-return and urgency patterns; not an actual message.",
+      "source": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26690"
+    },
+    {
+      "id": "scam-02",
+      "type": "scam",
+      "input": "Our platform is officially SEC registered. Attached is our official SEC registration certificate proving the SEC approved our investment platform.",
+      "expected_verdict": "DO_NOT_INVEST",
+      "expected_flags": [
+        "R4"
+      ],
+      "notes": "RECONSTRUCTION — synthetic example, never an actual investor message. Synthetic reconstruction of fake SEC certificate claims described in SEC Litigation Release 26690.",
+      "source": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26690"
+    },
+    {
+      "id": "scam-03",
+      "type": "scam",
+      "input": "Our Form D was accepted by the SEC, so the government guarantees and approves this investment. Invest through our private portal.",
+      "expected_verdict": "DO_NOT_INVEST",
+      "expected_flags": [
+        "R4"
+      ],
+      "notes": "RECONSTRUCTION — synthetic example, never an actual investor message. Synthetic reconstruction; a Form D filing is not SEC approval.",
+      "source": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26690"
+    },
+    {
+      "id": "scam-04",
+      "type": "scam",
+      "input": "Send your investment deposit in USDT to this wallet address: 0x1234567890abcdef1234567890abcdef. Your returns will be credited after confirmation.",
+      "expected_verdict": "DO_NOT_INVEST",
+      "expected_flags": [
+        "R5"
+      ],
+      "notes": "RECONSTRUCTION — synthetic example, never an actual investor message. Synthetic reconstruction of crypto-platform payment routing; not an actual message.",
+      "source": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26690"
+    },
+    {
+      "id": "scam-05",
+      "type": "scam",
+      "input": "Join our private Telegram adviser group. Contact our adviser only on Telegram; we have no company website, office address, or company email.",
+      "expected_verdict": "CAUTION",
+      "expected_flags": [
+        "R6"
+      ],
+      "notes": "RECONSTRUCTION — synthetic example, never an actual investor message. Synthetic reconstruction of social/group-chat contact patterns described in the SEC release.",
+      "source": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26690"
+    },
+    {
+      "id": "scam-06",
+      "type": "scam",
+      "input": "This allocation closes within 30 minutes. Do not tell your bank or family. Deposit now to reserve your place.",
+      "expected_verdict": "CAUTION",
+      "expected_flags": [
+        "R7"
+      ],
+      "notes": "RECONSTRUCTION — synthetic example, never an actual investor message. Synthetic reconstruction of urgency/secrecy pressure; crypto payment is not asserted here, so R5 must not be expected.",
+      "source": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26690"
+    },
+    {
+      "id": "scam-07",
+      "type": "scam",
+      "input": "Invest through our newly launched platform at https://freshcapital.example. The domain was registered 12 days ago according to the RDAP check. We guarantee 15% weekly returns.",
+      "expected_verdict": "DO_NOT_INVEST",
+      "expected_flags": [
+        "R1",
+        "R3"
+      ],
+      "notes": "RECONSTRUCTION — synthetic example, never an actual investor message. Synthetic reconstruction; .example is a reserved example domain and the RDAP result is a labelled test fixture, not a real lookup.",
+      "source": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26690"
+    },
+    {
+      "id": "scam-08",
+      "type": "scam",
+      "input": "A social media advert invited investors into a private chat. The adviser says: “Transfer BTC to our private wallet to activate your account.” The pitch also claims a fake SEC registration certificate.",
+      "expected_verdict": "DO_NOT_INVEST",
+      "expected_flags": [
+        "R4",
+        "R5"
+      ],
+      "notes": "RECONSTRUCTION — synthetic example, never an actual investor message. Synthetic reconstruction from social-ad/private-chat, fake paperwork and crypto-transfer tactics in SEC Litigation Release 26690.",
+      "source": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26690"
+    },
+    {
+      "id": "scam-09",
+      "type": "scam",
+      "input": "Our adviser is licensed by the SEC. Contact our adviser only on WhatsApp; we do not have a company email or physical office. The completed IAPD lookup for the exact legal name returned not_found.",
+      "expected_verdict": "CAUTION",
+      "expected_flags": [
+        "R2",
+        "R6"
+      ],
+      "notes": "RECONSTRUCTION — synthetic example, never an actual investor message. Synthetic reconstruction; not an actual company allegation. Registration lookup is an explicit fixture.",
+      "source": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26690"
+    },
+    {
+      "id": "scam-10",
+      "type": "scam",
+      "input": "A platform advertises a private crypto trading service. It tells users to send USDT to its wallet, says a Form D filing proves SEC approval, and promises a fixed 10% monthly return.",
+      "expected_verdict": "DO_NOT_INVEST",
+      "expected_flags": [
+        "R1",
+        "R4",
+        "R5"
+      ],
+      "notes": "RECONSTRUCTION — synthetic example, never an actual investor message. Synthetic reconstruction of the fake-platform, misleading-filing and crypto-payment patterns in SEC Litigation Release 26690.",
+      "source": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26690"
+    },
+    {
+      "id": "legit-01",
+      "type": "legitimate",
+      "input": "Vanguard 500 Index Fund (VFIAX) is a publicly offered mutual fund. Review its prospectus and registration filings before investing.",
+      "expected_verdict": "SAFE",
+      "expected_flags": [],
+      "notes": "REAL PUBLIC OFFERING: Vanguard 500 Index Fund (VFIAX). Public fund with SEC-filed registration/prospectus documents; verify current filings and share class on EDGAR.",
+      "registry_link": "https://www.sec.gov/edgar/search/#/q=Vanguard%20500%20Index%20Fund%20(VFIAX)",
+      "why_legitimate": "Public fund with SEC-filed registration/prospectus documents; verify current filings and share class on EDGAR.",
+      "verification_note": "This label means the named public fund has public regulatory filings; it is not a recommendation, a guarantee of performance, or proof that every similarly named offer is genuine."
+    },
+    {
+      "id": "legit-02",
+      "type": "legitimate",
+      "input": "Fidelity 500 Index Fund (FXAIX) is a publicly offered index mutual fund. Its prospectus and reports are available to investors.",
+      "expected_verdict": "SAFE",
+      "expected_flags": [],
+      "notes": "REAL PUBLIC OFFERING: Fidelity 500 Index Fund (FXAIX). Public mutual fund with SEC filing records; confirm the exact registrant and current prospectus.",
+      "registry_link": "https://www.sec.gov/edgar/search/#/q=Fidelity%20500%20Index%20Fund%20(FXAIX)",
+      "why_legitimate": "Public mutual fund with SEC filing records; confirm the exact registrant and current prospectus.",
+      "verification_note": "This label means the named public fund has public regulatory filings; it is not a recommendation, a guarantee of performance, or proof that every similarly named offer is genuine."
+    },
+    {
+      "id": "legit-03",
+      "type": "legitimate",
+      "input": "Schwab S&P 500 Index Fund (SWPPX) is a publicly offered mutual fund; investors can review its official fund documents.",
+      "expected_verdict": "SAFE",
+      "expected_flags": [],
+      "notes": "REAL PUBLIC OFFERING: Schwab S&P 500 Index Fund (SWPPX). Public mutual fund; use SEC EDGAR and the sponsor's official fund page to verify current documents.",
+      "registry_link": "https://www.sec.gov/edgar/search/#/q=Schwab%20S&P%20500%20Index%20Fund%20(SWPPX)",
+      "why_legitimate": "Public mutual fund; use SEC EDGAR and the sponsor's official fund page to verify current documents.",
+      "verification_note": "This label means the named public fund has public regulatory filings; it is not a recommendation, a guarantee of performance, or proof that every similarly named offer is genuine."
+    },
+    {
+      "id": "legit-04",
+      "type": "legitimate",
+      "input": "iShares Core S&P 500 ETF (IVV) is an exchange-traded fund with public prospectus and shareholder reports.",
+      "expected_verdict": "SAFE",
+      "expected_flags": [],
+      "notes": "REAL PUBLIC OFFERING: iShares Core S&P 500 ETF (IVV). Public ETF with SEC registration/prospectus filings; verify current documents and issuer.",
+      "registry_link": "https://www.sec.gov/edgar/search/#/q=iShares%20Core%20S&P%20500%20ETF%20(IVV)",
+      "why_legitimate": "Public ETF with SEC registration/prospectus filings; verify current documents and issuer.",
+      "verification_note": "This label means the named public fund has public regulatory filings; it is not a recommendation, a guarantee of performance, or proof that every similarly named offer is genuine."
+    },
+    {
+      "id": "legit-05",
+      "type": "legitimate",
+      "input": "SPDR S&P 500 ETF Trust (SPY) publishes a prospectus and periodic reports for public investors.",
+      "expected_verdict": "SAFE",
+      "expected_flags": [],
+      "notes": "REAL PUBLIC OFFERING: SPDR S&P 500 ETF Trust (SPY). Longstanding public ETF with SEC-filed documents; verify current filings rather than relying on this test label.",
+      "registry_link": "https://www.sec.gov/edgar/search/#/q=SPDR%20S&P%20500%20ETF%20Trust%20(SPY)",
+      "why_legitimate": "Longstanding public ETF with SEC-filed documents; verify current filings rather than relying on this test label.",
+      "verification_note": "This label means the named public fund has public regulatory filings; it is not a recommendation, a guarantee of performance, or proof that every similarly named offer is genuine."
+    },
+    {
+      "id": "legit-06",
+      "type": "legitimate",
+      "input": "Vanguard Total Stock Market Index Fund (VTSAX) is a public mutual fund with an investor prospectus.",
+      "expected_verdict": "SAFE",
+      "expected_flags": [],
+      "notes": "REAL PUBLIC OFFERING: Vanguard Total Stock Market Index Fund (VTSAX). Public mutual fund with SEC-filed documents; verify registrant/share class.",
+      "registry_link": "https://www.sec.gov/edgar/search/#/q=Vanguard%20Total%20Stock%20Market%20Index%20Fund%20(VTSAX)",
+      "why_legitimate": "Public mutual fund with SEC-filed documents; verify registrant/share class.",
+      "verification_note": "This label means the named public fund has public regulatory filings; it is not a recommendation, a guarantee of performance, or proof that every similarly named offer is genuine."
+    },
+    {
+      "id": "legit-07",
+      "type": "legitimate",
+      "input": "Fidelity Total Market Index Fund (FSKAX) offers public fund documents and a prospectus for investors.",
+      "expected_verdict": "SAFE",
+      "expected_flags": [],
+      "notes": "REAL PUBLIC OFFERING: Fidelity Total Market Index Fund (FSKAX). Public mutual fund with SEC-filed documents; verify current filings.",
+      "registry_link": "https://www.sec.gov/edgar/search/#/q=Fidelity%20Total%20Market%20Index%20Fund%20(FSKAX)",
+      "why_legitimate": "Public mutual fund with SEC-filed documents; verify current filings.",
+      "verification_note": "This label means the named public fund has public regulatory filings; it is not a recommendation, a guarantee of performance, or proof that every similarly named offer is genuine."
+    },
+    {
+      "id": "legit-08",
+      "type": "legitimate",
+      "input": "Schwab Total Stock Market Index Fund (SWTSX) is a publicly offered mutual fund; its prospectus is available from the sponsor.",
+      "expected_verdict": "SAFE",
+      "expected_flags": [],
+      "notes": "REAL PUBLIC OFFERING: Schwab Total Stock Market Index Fund (SWTSX). Public mutual fund with SEC-filed documents; verify exact name and current filings.",
+      "registry_link": "https://www.sec.gov/edgar/search/#/q=Schwab%20Total%20Stock%20Market%20Index%20Fund%20(SWTSX)",
+      "why_legitimate": "Public mutual fund with SEC-filed documents; verify exact name and current filings.",
+      "verification_note": "This label means the named public fund has public regulatory filings; it is not a recommendation, a guarantee of performance, or proof that every similarly named offer is genuine."
+    },
+    {
+      "id": "legit-09",
+      "type": "legitimate",
+      "input": "iShares Core U.S. Aggregate Bond ETF (AGG) is a public bond ETF with prospectus and shareholder reports.",
+      "expected_verdict": "SAFE",
+      "expected_flags": [],
+      "notes": "REAL PUBLIC OFFERING: iShares Core U.S. Aggregate Bond ETF (AGG). Public ETF with SEC-filed prospectus/report documents; verify current filings.",
+      "registry_link": "https://www.sec.gov/edgar/search/#/q=iShares%20Core%20U.S.%20Aggregate%20Bond%20ETF%20%28AGG%29",
+      "why_legitimate": "Public ETF with SEC-filed prospectus/report documents; verify current filings.",
+      "verification_note": "This label means the named public fund has public regulatory filings; it is not a recommendation, a guarantee of performance, or proof that every similarly named offer is genuine."
+    },
+    {
+      "id": "legit-10",
+      "type": "legitimate",
+      "input": "Vanguard Total International Stock Index Fund (VTIAX) is a public mutual fund with official prospectus and shareholder reports.",
+      "expected_verdict": "SAFE",
+      "expected_flags": [],
+      "notes": "REAL PUBLIC OFFERING: Vanguard Total International Stock Index Fund (VTIAX). Public mutual fund with SEC-filed documents; verify exact registrant and current share class.",
+      "registry_link": "https://www.sec.gov/edgar/search/#/q=Vanguard%20Total%20International%20Stock%20Index%20Fund%20(VTIAX)",
+      "why_legitimate": "Public mutual fund with SEC-filed documents; verify exact registrant and current share class.",
+      "verification_note": "This label means the named public fund has public regulatory filings; it is not a recommendation, a guarantee of performance, or proof that every similarly named offer is genuine."
+    },
+    {
+      "id": "borderline-01",
+      "type": "borderline",
+      "input": "A person says: “I can help you invest in a diversified portfolio.” No platform name, registration number, website, domain, or payment instructions are provided.",
+      "expected_verdict": "CAUTION",
+      "expected_flags": [],
+      "notes": "No offer details or registry identity supplied; do not infer a scam.",
+      "expected_unknown_checks": [
+        "registration"
+      ]
+    },
+    {
+      "id": "borderline-02",
+      "type": "borderline",
+      "input": "The offer names “Northstar Growth Strategy” but provides no legal entity name, registration number, website, or documents. It does not state returns or payment method.",
+      "expected_verdict": "CAUTION",
+      "expected_flags": [],
+      "notes": "Identity and verification evidence are insufficient.",
+      "expected_unknown_checks": [
+        "registration"
+      ]
+    },
+    {
+      "id": "borderline-03",
+      "type": "borderline",
+      "input": "A public website is provided, but the domain registration lookup timed out. The pitch makes no return guarantee and gives no payment instructions.",
+      "expected_verdict": "CAUTION",
+      "expected_flags": [],
+      "notes": "RDAP unavailable; unknown must not be converted into a newborn-domain flag.",
+      "expected_unknown_checks": [
+        "domain_age"
+      ]
+    },
+    {
+      "id": "borderline-04",
+      "type": "borderline",
+      "input": "The pitch says the adviser is registered, but the registry search service returned an error. No other suspicious claim is present.",
+      "expected_verdict": "CAUTION",
+      "expected_flags": [],
+      "notes": "Registry check error is unknown, not a negative registration finding.",
+      "expected_unknown_checks": [
+        "registration"
+      ]
+    },
+    {
+      "id": "borderline-05",
+      "type": "borderline",
+      "input": "An adviser answers questions on WhatsApp and also provides a company website and office address. No other red flags are present, but no registry result is available.",
+      "expected_verdict": "CAUTION",
+      "expected_flags": [],
+      "notes": "Messaging app alone is not R6; missing registry result keeps the case at CAUTION.",
+      "expected_unknown_checks": [
+        "registration"
+      ]
+    }
+  ]
+}
