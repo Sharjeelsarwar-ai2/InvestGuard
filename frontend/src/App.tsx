@@ -10,7 +10,9 @@ import { HonestySection } from './components/HonestySection'
 import { PastePanel } from './components/PastePanel'
 import { PitchPanel } from './components/PitchPanel'
 import { ProgressRail } from './components/ProgressRail'
+import { ReceiptPanel } from './components/ReceiptPanel'
 import { ReceiptStream } from './components/ReceiptStream'
+import { ReturnMathsCard } from './components/ReturnMathsCard'
 import { TopBar } from './components/TopBar'
 import { VerdictBlock } from './components/VerdictBlock'
 import { useCheck } from './hooks/useCheck'
@@ -188,6 +190,9 @@ export default function App() {
             <div ref={verdictRef}>
               <VerdictBlock payload={payload} onChipSelect={scrollToFinding} />
               <ChecksStrip payload={payload} />
+              {payload.evidence?.return_maths && (
+                <ReturnMathsCard maths={payload.evidence.return_maths} />
+              )}
 
               {flags.length > 0 && (
                 <section aria-label="Findings" className="mt-8">
@@ -283,6 +288,7 @@ export default function App() {
                 </section>
               )}
 
+              <ReceiptPanel payload={payload} pitch={paste} />
               <AgentTrace events={payload.trace} />
               <HonestySection payload={payload} />
 

@@ -322,3 +322,41 @@ body::before {
   background: linear-gradient(135deg, #ffe3a1 0%, #f6c453 45%, #f0b73f 100%);
   box-shadow: 0 18px 54px rgba(227, 167, 47, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
+
+/* ---- Print / PDF: the verdict receipt on paper ---- */
+@media print {
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  body::before,
+  .ambient-orb,
+  .spotlight,
+  header,
+  footer,
+  nav,
+  button,
+  .topbar-line {
+    display: none !important;
+  }
+  * {
+    color: #111 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border-color: #999 !important;
+  }
+  pre {
+    max-height: none !important;
+    overflow: visible !important;
+    border: 1px solid #999;
+    padding: 12px;
+  }
+  a {
+    text-decoration: underline;
+  }
+  section,
+  article {
+    break-inside: avoid;
+  }
+}
