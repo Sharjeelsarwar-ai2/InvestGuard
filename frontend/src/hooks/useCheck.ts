@@ -41,7 +41,11 @@ export function useCheck() {
           (event) => setEvents((prev) => [...prev, event]),
           (result) => {
             setPayload(result)
-            if (result.status === 'ok' && result.verdict) {
+            // A verdict that exists is never hidden: a degraded
+            // payload (AI rate-limited, deterministic verdict
+            // present) renders the full verdict with its honest
+            // degraded note, whatever the status field says.
+            if (result.verdict) {
               setState('verdict')
             } else if (result.status === 'not_an_offer') {
               setError({
