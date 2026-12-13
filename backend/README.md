@@ -1,7 +1,10 @@
-# InvestGuard backend — ADK crew + FastAPI, wired Sat 12 Dec
+# InvestGuard backend — ADK crew + FastAPI
 
-Local only. Nothing pushed, nothing deployed (repo is Sharjeel's,
-single-writer). Architecture: `../investguard-architecture.md`.
+Live at https://investguard-api.onrender.com (Render, free plan);
+frontend https://investguardai.vercel.app. Rules **R1–R9**, model
+`gemini-3.5-flash-lite`. Evaluation: 25-case labelled test set
+served at `/api/test-set`; a fresh measured run against the live
+backend is in progress — only measured numbers are quoted.
 
 ## What's here
 
@@ -11,10 +14,9 @@ single-writer). Architecture: `../investguard-architecture.md`.
   the verification request + regulator report as JSON. Check tools
   store results in session state and `run_rules` reads state only, so
   the model never re-types values the verdict depends on.
-- `crew/rules.py` — deterministic R1–R7 engine + verdict logic.
+- `crew/rules.py` — deterministic R1–R9 engine + verdict logic.
   Interface: `run_rules(extracted, checks)` →
   `{verdict, flags[{id, rule, name, quote, source, severity}], unchecked}`.
-  Swap in Hasnain's `rules.py` untouched if his arrives; same interface.
 - `crew/tools.py` — `check_edgar(name)`, `check_domain_age(domain)`,
   stdlib only. Failures return None = "could not check", never a guess.
   RDAP tries Verisign (`.com`/`.net`) then rdap.org with retries —
@@ -27,8 +29,8 @@ single-writer). Architecture: `../investguard-architecture.md`.
 - `main.py` — FastAPI: `POST /api/check` `{input_text|url}` →
   `{session_id}`; `GET /api/stream/{id}` SSE trace + final payload;
   `POST /api/approve` records draft approval (nothing is ever sent);
-  `GET /api/health`; `GET /api/test-set` (serves `data/test_set.json`
-  when Laraib's labelled set lands; honest empty payload until then).
+  `GET /api/health`; `GET /api/test-set` (serves the 25-case
+  labelled set in `data/test_set.json`, v1.1).
   CORS from `CORS_ORIGINS` env + `*.vercel.app`.
 - `render.yaml` — Render blueprint; assumes this folder is pushed as
   `backend/` in the repo. `GOOGLE_API_KEY` set in the Render
