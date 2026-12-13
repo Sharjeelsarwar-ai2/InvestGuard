@@ -113,6 +113,19 @@ def apply_gate(extracted, raw_input):
     channel from explicit text so deterministic checks can run."""
     extracted = dict(extracted or {})
     notes = []
+    if extracted.get("is_investment_offer") is None and \
+            looks_like_investment(raw_input):
+        # Extractor never produced output (Gemini 429/timeout before
+        # it ran). Synthesise the minimal extraction from explicit
+        # text only, so the deterministic checks + rules still
+        # produce a degraded verdict instead of no verdict at all
+        # (QA M1, 13 Dec). Fields stay null unless the fallbacks
+        # below find them in the text; nothing is invented.
+        extracted["is_investment_offer"] = True
+        notes.append(
+            "AI extraction was unavailable (rate limit), so this "
+            "verdict comes from the deterministic checks and rules "
+            "engine directly.")
     if extracted.get("is_investment_offer") is False and \
             looks_like_investment(raw_input):
         extracted["is_investment_offer"] = True
