@@ -8,7 +8,7 @@ export function HonestySection({ payload }: { payload: Payload }) {
   return (
     <section aria-labelledby="honesty-heading" className="mt-8">
       <p className="font-mono text-xs tracking-[0.18em] text-gold uppercase">
-        03 · Limits
+        04 · Limits
       </p>
       <h2
         id="honesty-heading"

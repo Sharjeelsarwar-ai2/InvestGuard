@@ -19,7 +19,7 @@ const TIERS = [
 ]
 
 const CHECKS_PROMISED = [
-  'Rules R1–R7 on the pitch\u2019s own words',
+  'Rules R1–R9 on the pitch\u2019s own words',
   'SEC registry (EDGAR) lookup',
   'Domain age (RDAP)',
   'Web search for complaints and warnings',
@@ -112,7 +112,7 @@ export function CaseFilePanel({
               ['Extractor', 'Extractor'],
               ['check_edgar', 'SEC registry (EDGAR)'],
               ['check_domain_age', 'Domain age (RDAP)'],
-              ['run_rules', 'Rules R1–R7'],
+              ['run_rules', 'Rules R1–R9'],
               ['search_web', 'Web search'],
               ['Drafter', 'Drafts for your signature'],
             ].map(([key, label]) => {

@@ -135,7 +135,7 @@ export function VerdictBlock({
             <p className="tnum mt-4 font-mono text-[13px] text-muted">
               Checked {checkedAt}
               <br />
-              Rules R1–R7 · EDGAR · RDAP · Web search
+              Rules R1–R9 · EDGAR · RDAP · OFAC · Wayback · Safe Browsing
             </p>
             <p className="mt-3 text-sm text-muted">
               Rules decide. The model only extracts and drafts.
