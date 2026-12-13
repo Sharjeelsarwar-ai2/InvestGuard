@@ -76,7 +76,7 @@ def search_web(query: str, tool_context: ToolContext) -> dict:
 
 
 def run_rules(tool_context: ToolContext) -> dict:
-    """Run the deterministic R1-R7 rules engine and return the verdict.
+    """Run the deterministic R1-R9 rules engine and return the verdict.
 
     Reads the Extractor output and the EDGAR/RDAP check results from
     session state. This result IS the verdict - report it exactly,
@@ -98,7 +98,14 @@ def run_rules(tool_context: ToolContext) -> dict:
 # ---------------------------------------------------------------- agents
 
 EXTRACTOR_INSTRUCTION = """You extract structured facts from an investment offer.
-The user message is the raw offer: a pitch, a chat message, or web page text.
+The user message is the raw offer: a pitch, a chat message, web page text,
+or a plain description of a fund, platform, adviser or strategy someone is
+considering investing in. Descriptions count: "Vanguard 500 Index Fund
+(VFIAX) is a publicly offered mutual fund..." IS an offer to verify, and so
+is "An adviser answers questions on WhatsApp and also provides a company
+website and office address." Neutral or legitimate-sounding wording is
+exactly what verification is for - never reject text just because it does
+not sound like a sales pitch.
 
 Reply with ONLY a JSON object, no prose, no code fences, exactly these keys:
 {
@@ -116,9 +123,21 @@ Reply with ONLY a JSON object, no prose, no code fences, exactly these keys:
 }
 
 Rules:
+- is_investment_offer is true whenever the text names or describes an
+  investment, fund, ETF, platform, adviser, strategy or return - pitched
+  or merely described. It is false ONLY for genuinely non-investment text
+  (weather, recipes, homework, unrelated chat).
+- platform_name is the named fund, platform or strategy exactly as written
+  (e.g. "Vanguard 500 Index Fund", "Northstar Growth Strategy"), without
+  any ticker in brackets. advisor_name is a named person or adviser firm.
+  Extract the name even from a neutral description; it is needed to check
+  registration. Null only when no name appears at all.
 - Copy promised_returns, registration_claims and urgency_language verbatim.
+  registration_claims includes every claim of being licensed, registered
+  or approved (e.g. "Our adviser is licensed by the SEC").
 - website_domain is the bare domain only (e.g. "novayield-vip.com"), no https://, no path.
-- contact_channel is how the offer tells the reader to make contact.
+- contact_channel is how the offer tells the reader to make contact
+  ("only on WhatsApp" means "whatsapp").
 - Never invent a value. Absent means null or [].
 - If the text is not an investment offer at all, set is_investment_offer
   false and every other field null or []."""

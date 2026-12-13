@@ -15,16 +15,18 @@ user with an empty result once extraction succeeded.
 """
 import asyncio
 import time
+from datetime import datetime, timezone
 
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
-from . import rules, tools
+from . import checks, gate, rules, tools
 from .agents import build_crew, parse_json
 
 APP_NAME = "investguard"
 TIMEOUT_SECONDS = 60
+RULES_VERSION = "R1-R9 (13 Dec 2026)"
 
 
 def _is_rate_limit(exc):
@@ -32,21 +34,100 @@ def _is_rate_limit(exc):
     return "429" in text or "resource_exhausted" in text or "rate" in text
 
 
-async def _fallback_verdict(extracted, raw_input, emit):
-    """Backend recompute when the Verifier never called run_rules."""
-    await emit({"type": "note", "agent": "Backend",
-                "text": "Verifier did not call the rules engine; "
-                        "backend ran the checks and rules directly."})
+async def _evidence_checks(extracted, raw_input, send):
+    """Deterministic evidence checks run by the backend itself (no
+    Gemini quota, cannot be skipped by the model): return maths,
+    OFAC wallet screening, Wayback first capture, Safe Browsing.
+    Each emits trace events like the Verifier's tools."""
+    evidence = {
+        "return_maths": checks.return_maths(
+            raw_input, extracted.get("promised_returns")),
+    }
+    addresses = checks.extract_addresses(raw_input)
+    await send({"type": "tool_call", "agent": "Backend",
+                "tool": "screen_ofac",
+                "args": {"addresses": [a["address"] for a in addresses]}})
+    started = time.time()
+    evidence["ofac"] = await asyncio.to_thread(
+        checks.screen_addresses, addresses)
+    await send({"type": "tool_result", "agent": "Backend",
+                "tool": "screen_ofac", "result": evidence["ofac"],
+                "duration_ms": round((time.time() - started) * 1000)})
+
+    domain = extracted.get("website_domain")
+    claimed_years = checks.extract_claimed_years(raw_input)
+    await send({"type": "tool_call", "agent": "Backend",
+                "tool": "check_wayback",
+                "args": {"domain": domain,
+                         "claimed_years": claimed_years}})
+    started = time.time()
+    evidence["wayback"] = await asyncio.to_thread(
+        checks.check_wayback, domain, claimed_years)
+    await send({"type": "tool_result", "agent": "Backend",
+                "tool": "check_wayback", "result": evidence["wayback"],
+                "duration_ms": round((time.time() - started) * 1000)})
+
+    urls = checks.extract_urls(raw_input, domain)
+    await send({"type": "tool_call", "agent": "Backend",
+                "tool": "check_safe_browsing", "args": {"urls": urls}})
+    started = time.time()
+    evidence["safe_browsing"] = await asyncio.to_thread(
+        checks.check_safe_browsing, urls)
+    await send({"type": "tool_result", "agent": "Backend",
+                "tool": "check_safe_browsing",
+                "result": evidence["safe_browsing"],
+                "duration_ms": round((time.time() - started) * 1000)})
+    return evidence
+
+
+async def _final_verdict(extracted, raw_input, state, evidence, send):
+    """The verdict always comes from a backend recompute of the rules
+    engine over every check result. EDGAR and RDAP are deterministic
+    backend checks here (eval fix, 13 Dec): the 25-case eval showed
+    the Verifier never called check_edgar when the Extractor left
+    names null, so every verdict carried EDGAR could-not-check. The
+    backend now runs both itself whenever a name/domain is present -
+    the model cannot skip them - reusing the Verifier's stored
+    result only when it already ran the same check. Free of Gemini
+    quota and deterministic even if the model batched tool calls in
+    an unexpected order."""
     name = extracted.get("platform_name") or extracted.get("advisor_name")
     domain = extracted.get("website_domain")
-    edgar = await asyncio.to_thread(tools.check_edgar, name) if name else {}
-    domain_check = (await asyncio.to_thread(tools.check_domain_age, domain)
-                    if domain else {})
-    extracted = {**extracted, "raw_text": raw_input}
-    return rules.run_rules(extracted, {
-        "edgar_found": edgar.get("found"),
-        "domain_age_days": domain_check.get("age_days"),
-    })
+    edgar = state.get("edgar_check")
+    if extracted.get("registration_identity_unknown") or not name:
+        # No legal entity was provided (borderline-02), or no claimed
+        # entity name survived the gate (scam-07: name came only from
+        # the domain): an EDGAR search on a strategy/product/domain
+        # name proves nothing either way, so registration stays
+        # could-not-check - including any Verifier-stored result.
+        edgar = None
+        name = None
+    if edgar is None and name:
+        await send({"type": "tool_call", "agent": "Backend",
+                    "tool": "check_edgar", "args": {"name": name}})
+        started = time.time()
+        edgar = await asyncio.to_thread(tools.check_edgar, name)
+        await send({"type": "tool_result", "agent": "Backend",
+                    "tool": "check_edgar", "result": edgar,
+                    "duration_ms": round((time.time() - started) * 1000)})
+    domain_check = state.get("domain_check")
+    if domain_check is None and domain:
+        await send({"type": "tool_call", "agent": "Backend",
+                    "tool": "check_domain_age",
+                    "args": {"domain": domain}})
+        started = time.time()
+        domain_check = await asyncio.to_thread(
+            tools.check_domain_age, domain)
+        await send({"type": "tool_result", "agent": "Backend",
+                    "tool": "check_domain_age", "result": domain_check,
+                    "duration_ms": round((time.time() - started) * 1000)})
+    return rules.run_rules(
+        {**extracted, "raw_text": raw_input},
+        {"edgar_found": (edgar or {}).get("found"),
+         "domain_age_days": (domain_check or {}).get("age_days"),
+         "ofac": evidence.get("ofac"),
+         "safe_browsing": evidence.get("safe_browsing"),
+         "wayback": evidence.get("wayback")})
 
 
 def _template_drafts(extracted, verdict_result):
@@ -163,33 +244,40 @@ async def run_check(raw_input, emit):
         app_name=APP_NAME, user_id="web", session_id=session.id)
     state = final.state if final else {}
     extracted = parse_json(state.get("extracted_json")) or {}
+    # Deterministic gate (eval fix): descriptive legitimate inputs
+    # must reach a verdict, and names must exist for EDGAR to run.
+    extracted, gate_notes = gate.apply_gate(extracted, raw_input)
+    for note in gate_notes:
+        await send({"type": "note", "agent": "Backend", "text": note})
     verdict_result = state.get("verdict_result")
     drafts = parse_json(state.get("drafts_json"))
 
+    evidence = {}
     if extracted.get("is_investment_offer") is False:
         status = "not_an_offer"
-    elif extracted and not verdict_result:
-        # Crew died before run_rules (rate limit, timeout, model error).
-        # The verdict must not depend on Gemini quota: recompute here.
-        verdict_result = await _fallback_verdict(extracted, raw_input, send)
-    elif extracted and verdict_result:
-        # Cross-check the tool-produced verdict against a backend
-        # recompute from the same stored check results. Free (no
-        # network) and makes the verdict deterministic even if the
-        # model batched tool calls in an unexpected order.
-        edgar = state.get("edgar_check") or {}
-        domain = state.get("domain_check") or {}
-        recomputed = rules.run_rules(
-            {**extracted, "raw_text": raw_input},
-            {"edgar_found": edgar.get("found"),
-             "domain_age_days": domain.get("age_days")})
-        if (recomputed["verdict"] != verdict_result.get("verdict")
+    elif extracted:
+        # Evidence checks + final verdict are deterministic backend
+        # work; they run whether or not the crew survived Gemini
+        # quota. If the Verifier's run_rules disagreed (it cannot see
+        # the evidence checks), the recompute wins and says so.
+        evidence = await _evidence_checks(extracted, raw_input, send)
+        recomputed = await _final_verdict(
+            extracted, raw_input, state, evidence, send)
+        if verdict_result and (
+                recomputed["verdict"] != verdict_result.get("verdict")
                 or [f["rule"] for f in recomputed["flags"]]
                 != [f["rule"] for f in verdict_result.get("flags", [])]):
-            verdict_result = recomputed
             await send({"type": "note", "agent": "Backend",
-                        "text": "Verdict cross-check differed; backend "
-                                "recompute from stored checks wins."})
+                        "text": "Final verdict includes the backend "
+                                "evidence checks (OFAC, Wayback, Safe "
+                                "Browsing) the Verifier cannot see; "
+                                "backend recompute wins."})
+        elif not verdict_result:
+            await send({"type": "note", "agent": "Backend",
+                        "text": "Verifier did not call the rules engine; "
+                                "backend ran the checks and rules "
+                                "directly."})
+        verdict_result = recomputed
     if verdict_result and not drafts:
         drafts = _template_drafts(extracted, verdict_result)
         await send({"type": "note", "agent": "Backend",
@@ -203,6 +291,9 @@ async def run_check(raw_input, emit):
         "status": status,
         "degraded": degraded,
         "error": error,
+        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "rules_version": RULES_VERSION,
+        "evidence": evidence,
         "extracted": extracted or None,
         "verdict": (verdict_result or {}).get("verdict"),
         "flags": (verdict_result or {}).get("flags", []),
