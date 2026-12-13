@@ -72,9 +72,6 @@ export function PastePanel({ initialValue, onSubmit, onValueChange }: Props) {
             strokeLinejoin="round"
           />
         </svg>
-        <p className="hidden text-sm whitespace-nowrap text-muted xl:block">
-          Case-board dark · Fire Exit model
-        </p>
       </div>
 
       <label

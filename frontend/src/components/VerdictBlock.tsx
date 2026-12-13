@@ -107,9 +107,11 @@ export function VerdictBlock({
           )}
           {payload.degraded && (
             <p className="mt-4 rounded-[10px] border border-line bg-panel p-3 text-sm text-muted">
-              The AI explanation was unavailable (rate limit), so this
-              verdict comes from the deterministic rules engine and live
-              checks directly. The trace below says exactly what happened.
+              AI extraction was rate-limited, so this verdict comes
+              from the deterministic rules engine and live checks
+              directly — not the full AI review. The trace below
+              says exactly what happened. Wait about a minute and
+              run it again for the complete check.
             </p>
           )}
         </div>
