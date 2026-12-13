@@ -83,3 +83,46 @@ GOOGLE_API_KEY=... .venv/bin/uvicorn main:app --port 8000
 One check ≈ 4 Gemini calls (Extractor, Verifier ×2, Drafter).
 Free tier is 15 req/min — use a dedicated InvestGuard key on Render,
 not a key shared with another live site.
+
+## Evidence features added 13 Dec 2026 (rules R1–R9)
+
+Five real checks, all deterministic backend work in `crew/checks.py`
+(no Gemini quota, cannot be skipped by the model). The final verdict
+is always a backend recompute of `rules.run_rules` over EDGAR/RDAP
+plus these evidence checks; the trace says so when it differs from
+the Verifier's tool result.
+
+1. **Return-maths reality check** — compounds the pitch's own claimed
+   rate ("3% daily → $1,000 becomes $48.5 million in one year").
+   No rate claimed = nothing shown; fee percentages excluded.
+2. **OFAC SDN wallet screening (R8, high)** — extracted wallet
+   addresses (BTC/EVM/TRON/LTC/DOGE/XRP/SOL) screened against the
+   official US Treasury SDN list. Dated snapshot ships in
+   `data/ofac_sdn_addresses.json` (published 12/10/2026, 1,065
+   addresses); background refresh from
+   sanctionslistservice.ofac.treas.gov every 24h, last-good copy kept.
+   Hit = quoted government designation. No hit = "not found on the
+   list checked on <date>" (absence proves nothing). List unavailable
+   = "could not check" and blocks SAFE.
+3. **Wayback first capture** — Internet Archive CDX API (keyless).
+   Contradiction with claimed years of history flags under R3.
+   No captures / failure worded honestly in the receipt.
+4. **Google Safe Browsing Lookup (R9, high)** — official free
+   (non-commercial) API with required qualifying language +
+   "Advisory provided by Google". Key from `SAFE_BROWSING_API_KEY`,
+   falling back to `GOOGLE_API_KEY` (works only if the Safe Browsing
+   API is enabled on that key's Google Cloud project). Missing key /
+   403 / error = "could not check" in the receipt; only a hit flags.
+5. **Verdict receipt + regulator routing** (frontend) — copyable
+   plain-text receipt, print stylesheet for PDF, SEC TCR / FBI IC3 /
+   FTC / FCA / UK Report Fraud cards with a copyable report summary
+   (no regulator form accepts prefill). Ordered by pitch signals.
+
+Payload additions: `evidence {return_maths, ofac, wayback,
+safe_browsing}`, `checked_at`, `rules_version`.
+`/api/health` also reports `safe_browsing_configured`.
+
+Tests: `tests/test_checks.py` (30 unit), `tests/test_rules.py` (4),
+`tests/test_integration.py` (10: rules R8/R9, live-network scam +
+Vanguard deterministic path, failure honesty, API surface, stub-crew
+full `run_check`). Receipt logic tested in the frontend build.

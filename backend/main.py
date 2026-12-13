@@ -130,7 +130,10 @@ async def root():
 async def health():
     return {"status": "ok", "model": MODEL,
             "api_key_configured": bool(os.getenv("GOOGLE_API_KEY")),
-            "tavily_configured": bool(os.getenv("TAVILY_API_KEY"))}
+            "tavily_configured": bool(os.getenv("TAVILY_API_KEY")),
+            "safe_browsing_configured": bool(
+                os.getenv("SAFE_BROWSING_API_KEY")
+                or os.getenv("GOOGLE_API_KEY"))}
 
 
 @app.post("/api/check")
