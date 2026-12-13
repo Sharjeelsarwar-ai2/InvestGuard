@@ -50,6 +50,25 @@ def test_borderline_and_whatsapp_cases_pass_the_gate():
     assert extracted["contact_channel"] == "whatsapp"
 
 
+def test_missing_extraction_still_reaches_a_verdict():
+    # QA M1: Extractor 429s before producing anything -> extracted
+    # is empty. The gate must synthesise from explicit text so the
+    # deterministic path produces a degraded verdict, not no verdict.
+    text = CASES["scam-09"]["input"]
+    extracted, notes = gate.apply_gate({}, text)
+    assert extracted["is_investment_offer"] is True
+    assert extracted["contact_channel"] == "whatsapp"
+    assert any("AI extraction was unavailable" in n for n in notes)
+    result = run_rules({"raw_text": text, **extracted},
+                       {"edgar_found": None, "domain_age_days": None})
+    assert result["verdict"] in ("CAUTION", "DO_NOT_INVEST")
+    # No investment signals + no extraction: nothing synthesised.
+    extracted, notes = gate.apply_gate(
+        {}, "What is the weather in Lahore tomorrow?")
+    assert not extracted.get("is_investment_offer")
+    assert notes == []
+
+
 def test_genuinely_non_investment_text_stays_not_an_offer():
     for text in ("What is the weather in Lahore tomorrow?",
                  "Boil the pasta for nine minutes, then drain.",
