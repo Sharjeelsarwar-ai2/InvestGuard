@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# InvestGuard frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Live: https://investguardai.vercel.app · Backend: https://investguard-api.onrender.com
 
-Currently, two official plugins are available:
+React 19 + Vite + TypeScript + Tailwind CSS v4. Paste an investment
+pitch, adviser message, or platform URL; the ADK crew
+(`gemini-3.5-flash-lite`) streams its trace over SSE and the
+deterministic rules engine (**R1–R9**) returns SAFE / CAUTION /
+DO NOT INVEST with quoted evidence, evidence receipts (return-maths,
+OFAC SDN screening, Wayback first capture, Google Safe Browsing), a
+copyable verdict receipt with print-to-PDF, and regulator report
+cards. Drafts are held for human approval; nothing is sent
+automatically. If the AI crew is rate-limited, the degraded
+deterministic verdict is shown with an honest note — never hidden,
+never presented as the full check.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+npm install
+VITE_API_URL=http://localhost:8000 npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`npm run build` for production, `npm run lint` for Oxlint.
