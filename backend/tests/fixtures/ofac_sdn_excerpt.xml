@@ -1,0 +1,200 @@
+<?xml version="1.0" standalone="yes"?>
+<sdnList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/XML">
+  <publshInformation>
+    <Publish_Date>12/10/2026</Publish_Date>
+    <Record_Count>19635</Record_Count>
+  </publshInformation>
+  <sdnEntry>
+    <uid>4632</uid>
+    <lastName>BANK MARKAZI JOMHOURI ISLAMI IRAN</lastName>
+    <sdnType>Entity</sdnType>
+    <remarks>(Linked To: ISLAMIC REVOLUTIONARY GUARD CORPS (IRGC)-QODS FORCE; Linked To: HIZBALLAH)</remarks>
+    <programList>
+      <program>IRAN</program>
+      <program>IFSR</program>
+      <program>IRGC</program>
+      <program>SDGT</program>
+    </programList>
+    <idList>
+      <id>
+        <uid>185825</uid>
+        <idType>Secondary sanctions risk:</idType>
+        <idNumber>section 1(b) of Executive Order 13224, as amended by Executive Order 13886</idNumber>
+      </id>
+      <id>
+        <uid>197667</uid>
+        <idType>Digital Currency Address - TRX</idType>
+        <idNumber>TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81</idNumber>
+      </id>
+      <id>
+        <uid>197668</uid>
+        <idType>Digital Currency Address - TRX</idType>
+        <idNumber>TTiDLWE6fZK8okMJv6ijg42yrH6W2pjSr9</idNumber>
+      </id>
+      <id>
+        <uid>199670</uid>
+        <idType>Digital Currency Address - TRX</idType>
+        <idNumber>TAhwhFv3JpK39Nc2m8W5LPCcoTisutiRfp</idNumber>
+      </id>
+      <id>
+        <uid>199671</uid>
+        <idType>Digital Currency Address - TRX</idType>
+        <idNumber>TJdgB1k6ot3f2nLuZug6D8eD3HavTmzmSK</idNumber>
+      </id>
+      <id>
+        <uid>199672</uid>
+        <idType>Digital Currency Address - TRX</idType>
+        <idNumber>TXGHxdYbGy574z5hBu4LNzq9NzjZQ9bhUf</idNumber>
+      </id>
+      <id>
+        <uid>199673</uid>
+        <idType>Digital Currency Address - TRX</idType>
+        <idNumber>TFQbqaNbmq2xsVor2NbufLkYZvxFC9wC7k</idNumber>
+      </id>
+      <id>
+        <uid>130012</uid>
+        <idType>Additional Sanctions Information -</idType>
+        <idNumber>Subject to Secondary Sanctions</idNumber>
+      </id>
+    </idList>
+    <akaList>
+      <aka>
+        <uid>3553</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>CENTRAL BANK OF THE ISLAMIC REPUBLIC OF IRAN</lastName>
+      </aka>
+      <aka>
+        <uid>12046</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>BANK MARKAZI IRAN</lastName>
+      </aka>
+      <aka>
+        <uid>12103</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>CENTRAL BANK OF IRAN</lastName>
+      </aka>
+    </akaList>
+    <addressList>
+      <address>
+        <uid>2898</uid>
+        <address1>PO Box 15875/7177, 144 Mirdamad Blvd</address1>
+        <city>Tehran</city>
+        <country>Iran</country>
+      </address>
+      <address>
+        <uid>16811</uid>
+        <address1>213 Ferdowsi Avenue</address1>
+        <city>Tehran</city>
+        <postalCode>11365</postalCode>
+        <country>Iran</country>
+      </address>
+      <address>
+        <uid>41726</uid>
+        <address1>Mirdamad Blvd, 144 - P.O. Box 15875/7/77</address1>
+        <city>Tehran</city>
+        <country>Iran</country>
+      </address>
+    </addressList>
+  </sdnEntry><sdnEntry>
+    <uid>26137</uid>
+    <firstName>Ali</firstName>
+    <lastName>KHORASHADIZADEH</lastName>
+    <sdnType>Individual</sdnType>
+    <programList>
+      <program>CYBER2</program>
+    </programList>
+    <idList>
+      <id>
+        <uid>16821</uid>
+        <idType>Passport</idType>
+        <idNumber>T14553558</idNumber>
+        <idCountry>Iran</idCountry>
+        <issueDate>28 Oct 2008</issueDate>
+        <expirationDate>29 Oct 2013</expirationDate>
+      </id>
+      <id>
+        <uid>130467</uid>
+        <idType>Email Address</idType>
+        <idNumber>iranvisacart@yahoo.com</idNumber>
+      </id>
+      <id>
+        <uid>130468</uid>
+        <idType>Email Address</idType>
+        <idNumber>mastercartaria@yahoo.com</idNumber>
+      </id>
+      <id>
+        <uid>130469</uid>
+        <idType>Email Address</idType>
+        <idNumber>alikhorashadi@yahoo.com</idNumber>
+      </id>
+      <id>
+        <uid>130470</uid>
+        <idType>Email Address</idType>
+        <idNumber>toppglasses@gmail.com</idNumber>
+      </id>
+      <id>
+        <uid>130471</uid>
+        <idType>Email Address</idType>
+        <idNumber>iranian_boy5@yahoo.com</idNumber>
+      </id>
+      <id>
+        <uid>130510</uid>
+        <idType>Additional Sanctions Information -</idType>
+        <idNumber>Subject to Secondary Sanctions</idNumber>
+      </id>
+      <id>
+        <uid>130462</uid>
+        <idType>Gender</idType>
+        <idNumber>Male</idNumber>
+      </id>
+      <id>
+        <uid>130464</uid>
+        <idType>Digital Currency Address - XBT</idType>
+        <idNumber>149w62rY42aZBox8fGcmqNsXUzSStKeq8C</idNumber>
+      </id>
+    </idList>
+    <akaList>
+      <aka>
+        <uid>41181</uid>
+        <type>a.k.a.</type>
+        <category>weak</category>
+        <lastName>Mastercartaria</lastName>
+      </aka>
+      <aka>
+        <uid>41182</uid>
+        <type>a.k.a.</type>
+        <category>weak</category>
+        <lastName>Iranvisacart</lastName>
+      </aka>
+    </akaList>
+    <addressList>
+      <address>
+        <uid>39596</uid>
+        <country>Iran</country>
+      </address>
+    </addressList>
+    <nationalityList>
+      <nationality>
+        <uid>30463</uid>
+        <country>Iran</country>
+        <mainEntry>true</mainEntry>
+      </nationality>
+    </nationalityList>
+    <dateOfBirthList>
+      <dateOfBirthItem>
+        <uid>30460</uid>
+        <dateOfBirth>21 Sep 1979</dateOfBirth>
+        <mainEntry>true</mainEntry>
+      </dateOfBirthItem>
+    </dateOfBirthList>
+    <placeOfBirthList>
+      <placeOfBirthItem>
+        <uid>30461</uid>
+        <placeOfBirth>Tehran, Iran</placeOfBirth>
+        <mainEntry>true</mainEntry>
+      </placeOfBirthItem>
+    </placeOfBirthList>
+  </sdnEntry></sdnList>
