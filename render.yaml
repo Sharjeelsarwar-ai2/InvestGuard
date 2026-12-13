@@ -16,6 +16,8 @@ services:
         sync: false
       - key: TAVILY_API_KEY
         sync: false
+      - key: SAFE_BROWSING_API_KEY
+        sync: false
       - key: CORS_ORIGINS
         value: http://localhost:5173
       - key: PYTHON_VERSION
