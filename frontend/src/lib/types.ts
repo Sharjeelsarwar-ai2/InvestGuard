@@ -28,10 +28,69 @@ export interface Draft {
   body: string
 }
 
+export interface ReturnMaths {
+  status: 'computed' | 'not_claimed'
+  claimed_rate_pct?: number
+  period?: string
+  quote?: string
+  derived_from?: string | null
+  principal?: number
+  after_1y_display?: string
+  multiple_1y_display?: string
+  formula?: string
+  detail: string
+}
+
+export interface OfacEvidence {
+  status: 'hit' | 'no_hit' | 'couldnt_check' | 'not_applicable'
+  detail: string
+  list_publish_date?: string
+  list_size?: number
+  source?: string
+  results?: {
+    address: string
+    chain: string
+    listed: boolean
+    entity: string | null
+    currency: string | null
+    programs: string[]
+  }[]
+}
+
+export interface WaybackEvidence {
+  status: 'found' | 'no_captures' | 'couldnt_check' | 'not_applicable'
+  detail: string
+  domain?: string
+  first_capture?: string
+  age_days?: number
+  claimed_years?: number | null
+  contradiction?: boolean
+  archive_url?: string
+  source?: string
+}
+
+export interface SafeBrowsingEvidence {
+  status: 'hit' | 'no_hit' | 'couldnt_check' | 'not_applicable'
+  detail: string
+  urls_checked?: string[]
+  matches?: { threat_type: string; url: string }[]
+  source?: string
+}
+
+export interface Evidence {
+  return_maths?: ReturnMaths
+  ofac?: OfacEvidence
+  wayback?: WaybackEvidence
+  safe_browsing?: SafeBrowsingEvidence
+}
+
 export interface Payload {
   status: 'ok' | 'not_an_offer' | 'rate_limited' | 'timeout' | 'error'
   degraded: boolean
   error: string | null
+  checked_at?: string
+  rules_version?: string
+  evidence?: Evidence
   extracted: Extracted | null
   verdict: Verdict | null
   flags: Flag[]

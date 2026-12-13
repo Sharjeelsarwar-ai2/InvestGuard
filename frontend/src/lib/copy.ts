@@ -16,13 +16,15 @@ export const EXAMPLES: { label: string; text: string }[] = [
 ]
 
 export const WHY_IT_MATTERS: Record<string, string> = {
-  R1: 'No legitimate investment guarantees fixed high returns. 3% daily compounds to roughly 49,000% a year — a number no real strategy sustains. Guaranteed returns are the single most common marker in the SEC\u2019s fake-adviser cases.',
+  R1: 'No legitimate investment guarantees fixed high returns. 3% daily compounds to roughly 48,000× your money in a year — a number no real strategy sustains. Guaranteed returns are the single most common marker in the SEC\u2019s fake-adviser cases.',
   R2: 'A real adviser or fund leaves a paper trail in SEC filings. No match does not prove fraud on its own, but it removes the easiest way to confirm the firm exists.',
   R3: 'Fraud platforms are usually disposable: registered days before the pitch, abandoned after the money lands. A domain younger than 90 days has no track record to check.',
   R4: 'The SEC does not issue "registration certificates", and a Form D filing is a notice, not an approval. Paperwork presented as proof of legitimacy is itself a warning sign.',
   R5: 'Money sent to a crypto wallet cannot be reversed or recovered through a bank. Regulated firms take payment into accounts in the client\u2019s own name.',
   R6: 'WhatsApp or Telegram-only contact, with no company domain or address, means there is nobody to hold accountable when the chat goes silent.',
   R7: 'Urgency and secrecy are pressure tools: they stop you checking, asking family, or sleeping on it. A real offer survives a day of questions.',
+  R8: 'This is not an opinion: the US Treasury has designated this wallet address on its OFAC sanctions list. Sending money to a sanctioned address can also create legal exposure for the sender. Do not send anything.',
+  R9: 'Google\u2019s Safe Browsing service lists this site as deceptive or malicious. Legitimate firms do not appear on that list. Advisory provided by Google.',
 }
 
 export const EVIDENCE_STRENGTH: Record<string, string> = {
@@ -33,6 +35,8 @@ export const EVIDENCE_STRENGTH: Record<string, string> = {
   R5: "Pitch's own words",
   R6: "Pitch's own words",
   R7: "Pitch's own words",
+  R8: 'Government list',
+  R9: 'Live check',
 }
 
 export function verdictWord(verdict: Verdict): string {
@@ -64,7 +68,7 @@ export function conclusion(payload: Payload): string {
     'This offer'
   const n = payload.flags.length
   if (payload.verdict === 'DO_NOT_INVEST') {
-    return `${name} raised ${n} flag${n === 1 ? '' : 's'} under rules R1–R7. Each finding below quotes the exact line or live check it fired on. The drafts at the end are ready for your signature — nothing is sent without you.`
+    return `${name} raised ${n} flag${n === 1 ? '' : 's'} under rules R1–R9. Each finding below quotes the exact line or live check it fired on. The drafts at the end are ready for your signature — nothing is sent without you.`
   }
   if (payload.verdict === 'CAUTION') {
     return `${name} did not clear verification. ${n > 0 ? `${n} flag${n === 1 ? '' : 's'} fired; ` : ''}the evidence below names exactly what is missing. Ask the questions in the verification draft before any money moves.`
@@ -146,8 +150,61 @@ export function checkRows(payload: Payload): CheckRow[] {
       state: count > 0 ? 'ok' : search.source ? 'ok' : 'unchecked',
     })
   }
+  const ofac = payload.evidence?.ofac
+  if (ofac && ofac.status !== 'not_applicable') {
+    rows.push({
+      name: 'OFAC sanctions (wallet)',
+      result:
+        ofac.status === 'hit'
+          ? 'address listed'
+          : ofac.status === 'no_hit'
+            ? `not listed (list of ${ofac.list_publish_date ?? 'recent date'})`
+            : 'couldn\u2019t check',
+      state:
+        ofac.status === 'hit'
+          ? 'flag'
+          : ofac.status === 'no_hit'
+            ? 'ok'
+            : 'unchecked',
+    })
+  }
+  const wayback = payload.evidence?.wayback
+  if (wayback && wayback.status !== 'not_applicable') {
+    rows.push({
+      name: 'Wayback first capture',
+      result:
+        wayback.status === 'found'
+          ? (wayback.first_capture ?? 'found')
+          : wayback.status === 'no_captures'
+            ? 'no captures'
+            : 'couldn\u2019t check',
+      state: wayback.contradiction
+        ? 'flag'
+        : wayback.status === 'couldnt_check'
+          ? 'unchecked'
+          : 'ok',
+    })
+  }
+  const safeBrowsing = payload.evidence?.safe_browsing
+  if (safeBrowsing && safeBrowsing.status !== 'not_applicable') {
+    rows.push({
+      name: 'Google Safe Browsing',
+      result:
+        safeBrowsing.status === 'hit'
+          ? 'listed as deceptive'
+          : safeBrowsing.status === 'no_hit'
+            ? 'not listed'
+            : 'couldn\u2019t check',
+      state:
+        safeBrowsing.status === 'hit'
+          ? 'flag'
+          : safeBrowsing.status === 'no_hit'
+            ? 'ok'
+            : 'unchecked',
+    })
+  }
   rows.push({
-    name: 'Rules R1–R7',
+    name: 'Rules R1–R9',
     result: `${payload.flags.length} flag${payload.flags.length === 1 ? '' : 's'}`,
     state: payload.flags.length > 0 ? 'flag' : 'ok',
   })
